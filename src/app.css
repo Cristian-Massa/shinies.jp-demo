@@ -1,0 +1,22 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #dde7e1;
+	font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Oculto a la vista, visible para lectores de pantalla. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
