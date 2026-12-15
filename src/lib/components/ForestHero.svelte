@@ -131,7 +131,9 @@
 	.stage {
 		position: sticky;
 		top: 0;
+		/* dvh: sigue a la barra del navegador en móvil; con svh asomaba el fondo al ocultarse. */
 		height: 100svh;
+		height: 100dvh;
 		overflow: hidden;
 		isolation: isolate;
 		background: var(--sky);
@@ -307,6 +309,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.track {
 			height: 100svh;
+			height: 100dvh;
 		}
 		.meadow-enter,
 		.trees-enter,
