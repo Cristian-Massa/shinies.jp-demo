@@ -1,6 +1,9 @@
 import type {
 	Category,
 	CategorySection,
+	CategoryWithCount,
+	PriceBounds,
+	ProductFilters,
 	Product,
 	ProductFeature,
 	ProductSuggestion,
@@ -41,7 +44,7 @@ const seeds: ProductSeed[] = [
 		slug: 'sobre-expansion-jp',
 		name: 'Sobre de expansión japonés',
 		categorySlug: 'sobres',
-		price: 3990,
+		price: 190,
 		stock: 40,
 		image: unsplashImage('1647893977168-6316f6c9ae44')
 	},
@@ -50,7 +53,7 @@ const seeds: ProductSeed[] = [
 		slug: 'sobre-set-especial-jp',
 		name: 'Sobre de set especial japonés',
 		categorySlug: 'sobres',
-		price: 5490,
+		price: 290,
 		stock: 12,
 		image: unsplashImage('1640271215810-ce65ba65ef0b')
 	},
@@ -59,7 +62,7 @@ const seeds: ProductSeed[] = [
 		slug: 'pack-5-sobres-surtidos',
 		name: 'Pack de 5 sobres surtidos',
 		categorySlug: 'sobres',
-		price: 18990,
+		price: 790,
 		stock: 3,
 		image: unsplashImage('1647892591880-58c55fd726d8')
 	},
@@ -68,7 +71,7 @@ const seeds: ProductSeed[] = [
 		slug: 'sobre-expansion-anterior-jp',
 		name: 'Sobre de la expansión anterior',
 		categorySlug: 'sobres',
-		price: 3490,
+		price: 190,
 		stock: 25,
 		image: unsplashImage('1647893977173-59619da505d9')
 	},
@@ -77,7 +80,7 @@ const seeds: ProductSeed[] = [
 		slug: 'sobre-promo-jp',
 		name: 'Sobre promocional',
 		categorySlug: 'sobres',
-		price: 2990,
+		price: 190,
 		stock: 0,
 		image: unsplashImage('1632459250831-6ff93bd11e02')
 	},
@@ -86,7 +89,7 @@ const seeds: ProductSeed[] = [
 		slug: 'pack-10-sobres-surtidos',
 		name: 'Pack de 10 sobres surtidos',
 		categorySlug: 'sobres',
-		price: 35990,
+		price: 1590,
 		stock: 5,
 		image: unsplashImage('1613771404784-3a5686aa2be3')
 	},
@@ -97,7 +100,7 @@ const seeds: ProductSeed[] = [
 		slug: 'peluches-umbreon-espeon',
 		name: 'Peluches de Umbreon y Espeon',
 		categorySlug: 'peluches',
-		price: 24990,
+		price: 1090,
 		stock: 6,
 		image: unsplashImage('1775410631978-e80a29ae9e23')
 	},
@@ -106,7 +109,7 @@ const seeds: ProductSeed[] = [
 		slug: 'peluche-mediano',
 		name: 'Peluche mediano (30 cm)',
 		categorySlug: 'peluches',
-		price: 19990,
+		price: 890,
 		stock: 10,
 		image: unsplashImage('1643725173053-ed68676f1878')
 	},
@@ -115,7 +118,7 @@ const seeds: ProductSeed[] = [
 		slug: 'peluche-grande',
 		name: 'Peluche grande (45 cm)',
 		categorySlug: 'peluches',
-		price: 34990,
+		price: 1490,
 		stock: 2,
 		image: unsplashImage('1698968411588-d2dd92496ac0')
 	},
@@ -124,7 +127,7 @@ const seeds: ProductSeed[] = [
 		slug: 'pack-3-peluches',
 		name: 'Pack de 3 peluches pequeños',
 		categorySlug: 'peluches',
-		price: 29990,
+		price: 1290,
 		stock: 8,
 		image: unsplashImage('1708032563896-06d7a8aef4e5')
 	},
@@ -133,7 +136,7 @@ const seeds: ProductSeed[] = [
 		slug: 'lote-peluches-surtidos',
 		name: 'Lote de peluches surtidos',
 		categorySlug: 'peluches',
-		price: 59990,
+		price: 2590,
 		stock: 1,
 		image: unsplashImage('1711830000433-c77fb98f3fec')
 	},
@@ -142,7 +145,7 @@ const seeds: ProductSeed[] = [
 		slug: 'peluche-regalo-con-cartas',
 		name: 'Pack regalo: peluche y cartas',
 		categorySlug: 'peluches',
-		price: 27990,
+		price: 1190,
 		stock: 0,
 		image: unsplashImage('1781232815711-1c1d9ec1ca44')
 	},
@@ -153,7 +156,7 @@ const seeds: ProductSeed[] = [
 		slug: 'carta-ilustracion-especial',
 		name: 'Carta de ilustración especial',
 		categorySlug: 'cartas-sueltas',
-		price: 45990,
+		price: 1990,
 		stock: 2,
 		image: unsplashImage('1781275370961-0bf285c4c3ce')
 	},
@@ -162,7 +165,7 @@ const seeds: ProductSeed[] = [
 		slug: 'carta-holo-rara',
 		name: 'Carta holo rara',
 		categorySlug: 'cartas-sueltas',
-		price: 12990,
+		price: 590,
 		stock: 1,
 		image: unsplashImage('1611931960487-4932667079f1')
 	},
@@ -171,7 +174,7 @@ const seeds: ProductSeed[] = [
 		slug: 'lote-3-cartas-holo',
 		name: 'Lote de 3 cartas holo',
 		categorySlug: 'cartas-sueltas',
-		price: 15990,
+		price: 690,
 		stock: 7,
 		image: unsplashImage('1632459250847-34c071ec11d4')
 	},
@@ -180,7 +183,7 @@ const seeds: ProductSeed[] = [
 		slug: 'carta-promo-jp',
 		name: 'Carta promocional japonesa',
 		categorySlug: 'cartas-sueltas',
-		price: 9990,
+		price: 490,
 		stock: 4,
 		image: unsplashImage('1620939959698-859142b0bb9e')
 	},
@@ -189,7 +192,7 @@ const seeds: ProductSeed[] = [
 		slug: 'carta-arte-completo',
 		name: 'Carta de arte completo',
 		categorySlug: 'cartas-sueltas',
-		price: 32990,
+		price: 1390,
 		stock: 1,
 		image: unsplashImage('1616196334218-caffdc9b2317')
 	},
@@ -198,7 +201,7 @@ const seeds: ProductSeed[] = [
 		slug: 'lote-50-comunes',
 		name: 'Lote de 50 cartas comunes',
 		categorySlug: 'cartas-sueltas',
-		price: 7990,
+		price: 390,
 		stock: 20,
 		image: unsplashImage('1672759043716-620e810abac8')
 	},
@@ -209,7 +212,7 @@ const seeds: ProductSeed[] = [
 		slug: 'set-pogs-slammers',
 		name: 'Set de pogs y slammers',
 		categorySlug: 'accesorios',
-		price: 8990,
+		price: 390,
 		stock: 15,
 		image: unsplashImage('1785053653510-139ca8a66ede')
 	},
@@ -218,7 +221,7 @@ const seeds: ProductSeed[] = [
 		slug: 'bola-exhibicion',
 		name: 'Bola de exhibición para mesa',
 		categorySlug: 'accesorios',
-		price: 12990,
+		price: 590,
 		stock: 9,
 		image: unsplashImage('1613771404721-1f92d799e49f')
 	},
@@ -227,7 +230,7 @@ const seeds: ProductSeed[] = [
 		slug: 'camara-instantanea-edicion-especial',
 		name: 'Cámara instantánea edición especial',
 		categorySlug: 'accesorios',
-		price: 89990,
+		price: 3790,
 		stock: 3,
 		image: unsplashImage('1792635926140-46af676b2402')
 	},
@@ -236,7 +239,7 @@ const seeds: ProductSeed[] = [
 		slug: 'vitrina-exhibicion',
 		name: 'Vitrina de exhibición',
 		categorySlug: 'accesorios',
-		price: 74990,
+		price: 3190,
 		stock: 2,
 		image: unsplashImage('1786919096418-42973094a74d')
 	},
@@ -245,7 +248,7 @@ const seeds: ProductSeed[] = [
 		slug: 'fundas-mate-64',
 		name: 'Fundas mate (64 unidades)',
 		categorySlug: 'accesorios',
-		price: 6990,
+		price: 290,
 		stock: 30
 	},
 	{
@@ -253,7 +256,7 @@ const seeds: ProductSeed[] = [
 		slug: 'toploaders-25',
 		name: 'Toploaders rígidos (25 unidades)',
 		categorySlug: 'accesorios',
-		price: 4990,
+		price: 290,
 		stock: 18
 	}
 ];
@@ -333,9 +336,9 @@ const TEMPLATES: Record<string, CategoryTemplate> = {
 	}
 };
 
-/** Precio "redondo" en pesos: 3591 → 3590, 5000 → 4990. */
+/** Precio "redondo" en pesos uruguayos, a la decena: 171 → 170, 1066 → 1070. */
 function roundPrice(price: number): number {
-	return Math.round(price / 100) * 100 - 10;
+	return Math.round(price / 10) * 10;
 }
 
 function buildProduct(seed: ProductSeed): Product {
@@ -439,4 +442,40 @@ export function searchProducts(query: string, limit = 20): ProductSuggestion[] {
 			// Miniatura: se muestra a 48 px, se pide al doble para pantallas de alta densidad.
 			image: image && resizeImageUrl(image, 96, 96)
 		}));
+}
+
+/** Precio que se muestra y se filtra: el de la variante por defecto. */
+function listPrice(product: Product): number {
+	return product.variants[0].price;
+}
+
+export function getCategoriesWithCount(): CategoryWithCount[] {
+	return categories.map((category) => ({
+		...category,
+		productCount: products.filter((p) => p.categorySlug === category.slug).length
+	}));
+}
+
+/** Precio mínimo y máximo del catálogo, para los límites del filtro. */
+export function getPriceBounds(): PriceBounds {
+	const prices = products.map(listPrice);
+	return { min: Math.min(...prices), max: Math.max(...prices) };
+}
+
+/** Catálogo filtrado por nombre (sin tildes ni mayúsculas), categorías y rango de precio. */
+export function filterProducts({
+	query = '',
+	category,
+	minPrice,
+	maxPrice
+}: ProductFilters): Product[] {
+	const terms = normalizeText(query).split(/\s+/).filter(Boolean);
+	return products.filter((product) => {
+		const price = listPrice(product);
+		if (category && product.categorySlug !== category) return false;
+		if (minPrice !== undefined && price < minPrice) return false;
+		if (maxPrice !== undefined && price > maxPrice) return false;
+		const name = normalizeText(product.name);
+		return terms.every((term) => name.includes(term));
+	});
 }

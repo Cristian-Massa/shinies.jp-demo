@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Button from './Button.svelte';
-	import { ACCOUNT_LINKS } from '#lib/navigation.ts';
+	import { STAFF_LINKS } from '#lib/navigation.ts';
 	import { clickOutside } from '#lib/utils/attachments.ts';
 
 	let open = $state(false);
@@ -35,15 +35,15 @@
 			<circle cx="12" cy="8.5" r="4" />
 			<path d="M4 20.5c1.4-3.8 4.4-5.5 8-5.5s6.6 1.7 8 5.5" />
 		</svg>
-		<span class="visually-hidden">Cuenta</span>
+		<span class="visually-hidden">Acceso para el equipo</span>
 	</Button>
 
 	<div id={menuId} class="dropdown" hidden={!open}>
-		<p class="intro">Entra para ver tus pedidos y guardar tu carrito.</p>
-		<Button href={ACCOUNT_LINKS.login} onclick={() => close()}>Iniciar sesión</Button>
-		<Button variant="secondary" href={ACCOUNT_LINKS.register} onclick={() => close()}>
-			Crear cuenta
-		</Button>
+		<p class="intro">
+			<strong>Acceso para el equipo</strong>
+			Entra para gestionar productos, stock y pedidos de la tienda.
+		</p>
+		<Button href={STAFF_LINKS.login} onclick={() => close()}>Iniciar sesión</Button>
 	</div>
 </div>
 
@@ -90,5 +90,12 @@
 		font-size: 0.9375rem;
 		line-height: 1.4;
 		color: #3d5a4f;
+	}
+
+	.intro strong {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-size: 1rem;
+		color: var(--ink, #1f5b3f);
 	}
 </style>

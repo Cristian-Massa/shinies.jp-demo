@@ -17,7 +17,7 @@ export const LEGAL_LINKS: NavLink[] = [
 	{ href: '/legal/cookies', label: 'Política de cookies' }
 ];
 
-export const ACCOUNT_LINKS = {
-	login: '/login',
-	register: '/registro'
+/** Acceso del equipo de la tienda (no hay cuentas de clientes). */
+export const STAFF_LINKS = {
+	login: '/login'
 } as const;

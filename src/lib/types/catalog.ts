@@ -43,3 +43,20 @@ export interface ProductSuggestion {
 	name: string;
 	image?: string;
 }
+
+export interface CategoryWithCount extends Category {
+	productCount: number;
+}
+
+export interface ProductFilters {
+	query?: string;
+	/** Slug de la categoría (viene de la ruta: /catalogo/[categoria]). */
+	category?: string;
+	minPrice?: number;
+	maxPrice?: number;
+}
+
+export interface PriceBounds {
+	min: number;
+	max: number;
+}
